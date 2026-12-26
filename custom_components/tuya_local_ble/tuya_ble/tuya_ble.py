@@ -1070,22 +1070,26 @@ class TuyaBLEDevice:
                 seq_num,
                 code.name,
             )
-        packets: list[bytes] = self._build_packets(
-            seq_num, code, data, response_to)
-        await self._int_send_packet_while_connected(packets)
-        if future:
-            try:
-                await asyncio.wait_for(future, RESPONSE_WAIT_TIMEOUT)
-            except asyncio.TimeoutError:
-                _LOGGER.error(
-                    "%s: timeout receiving response, RSSI: %s",
-                    self.address,
-                    self.rssi,
-                )
-                result = False
-            self._input_expected_responses.pop(seq_num, None)
-
-        return result
+        try:
+            packets: list[bytes] = self._build_packets(
+                seq_num, code, data, response_to)
+            await self._int_send_packet_while_connected(packets)
+            if future:
+                try:
+                    await asyncio.wait_for(future, RESPONSE_WAIT_TIMEOUT)
+                except asyncio.TimeoutError:
+                    _LOGGER.error(
+                        "%s: timeout receiving response, RSSI: %s",
+                        self.address,
+                        self.rssi,
+                    )
+                    result = False
+            return result
+        finally:
+            if future is not None:
+                self._input_expected_responses.pop(seq_num, None)
+                if not future.done():
+                    future.cancel()
 
     async def _int_send_packet_while_connected(
         self,
@@ -1156,7 +1160,7 @@ class TuyaBLEDevice:
                         packet,
                         False,
                     )
-                except:
+                except Exception:
                     self._log_throttled(
                         "send-packet", logging.ERROR,
                         "%s: Error during sending packet",

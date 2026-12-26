@@ -11,12 +11,12 @@
       "service_data_uuid": "0000fd50-0000-1000-8000-00805f9b34fb"
     }
   ],
-  "codeowners": ["@ShonP40"],
+  "codeowners": ["@zz1049"],
   "config_flow": true,
   "dependencies": ["bluetooth_adapters"],
-  "requirements": ["pycryptodome==3.20.0"],
-  "documentation": "https://github.com/ShonP40/Tuya-BLE",
+  "requirements": ["pycryptodome==3.20.0", "aiofiles>=24.1.0"],
+  "documentation": "https://github.com/zz1049/Tuya-BLE",
   "iot_class": "local_push",
-  "version": "0.1.1",
-  "issue_tracker": "https://github.com/{{cookiecutter.github_user}}/{{cookiecutter.project_name}}/issues"
+  "version": "0.1.2",
+  "issue_tracker": "https://github.com/zz1049/Tuya-BLE/issues"
 }

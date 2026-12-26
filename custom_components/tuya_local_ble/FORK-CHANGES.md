@@ -6,3 +6,9 @@
 5. Repeated identical errors logged at most once per 60 s (rest at DEBUG).
 6. Kept your own device mapping from the installed version: product id mknd4lci (Fingerbot Plus, switch = dp 1, others as the Plus) in devices.py, plus its Fingerbot switch entity (dp 1) in switch.py. Without this the fan would not press.
 7. Kept your install's disabled options-update listener in __init__.py (line commented out).
+
+## 0.1.2 (frozen final)
+- Routine credential lookups log at debug, not warning.
+- A missing devices.json logs an error instead of crashing.
+- From upstream: cancellation is no longer swallowed on packet send; pending responses are always released.
+- Manifest: version, codeowner, links, aiofiles listed.

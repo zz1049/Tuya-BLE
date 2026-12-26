@@ -59,8 +59,13 @@ class HASSTuyaBLEDeviceManager(AbstaractTuyaBLEDeviceManager):
     async def load_device_config(self):
         devicedata_path = os.path.join(self._hass.config.config_dir, CONF_CRED_FILE)
 
-        async with aiofiles.open(devicedata_path, mode='r') as f:
-            contents = await f.read()
+        try:
+            async with aiofiles.open(devicedata_path, mode='r') as f:
+                contents = await f.read()
+        except FileNotFoundError:
+            _LOGGER.error("Credentials file not found: %s", devicedata_path)
+            self._devicedata = {}
+            return
         self._devicedata = json.loads(contents)
 
 
@@ -77,12 +82,12 @@ class HASSTuyaBLEDeviceManager(AbstaractTuyaBLEDeviceManager):
         if self._devicedata == None:
             await self.load_device_config()
 
-        _LOGGER.warning("Lookup address = '%s'", address)
-        _LOGGER.warning("Available keys = %s", list(self._devicedata.keys()))
+        _LOGGER.debug("Lookup address = '%s'", address)
+        _LOGGER.debug("Available keys = %s", list(self._devicedata.keys()))
 
         credentials = self._devicedata.get(address)
 
-        _LOGGER.warning("Credentials = %r", list(self._devicedata.get(address) or []))
+        _LOGGER.debug("Credentials = %r", list(self._devicedata.get(address) or []))
 
         if credentials:
             result = TuyaBLEDeviceCredentials(
