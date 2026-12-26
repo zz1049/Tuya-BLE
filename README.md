@@ -6,6 +6,15 @@
   <img src="https://img.shields.io/github/forks/ShonP40/Tuya-BLE?style=flat-square" alt="Forks">
 </p>
 
+## About this fork (0.1.2, frozen)
+
+A fork of [ShonP40/Tuya-BLE](https://github.com/ShonP40/Tuya-BLE) that adds:
+
+- **Fingerbot Plus, product ID `mknd4lci` (BS-FB-V3.1)**, with the press switch on datapoint 1. Tested on one unit.
+- Fixes for leaked Bluetooth connections and rapid-fire reconnects on flaky links. See [FORK-CHANGES.md](custom_components/tuya_local_ble/FORK-CHANGES.md).
+
+It is **not actively maintained**. To install, add `https://github.com/zz1049/Tuya-BLE` to the Marketplace as a custom repository (type Integration), or copy `custom_components/tuya_local_ble` into your config folder. It replaces the original integration, so don't install both. Create `devices.json` as described below, restart, then add the device from its Bluetooth discovery card.
+
 <h2 align="center">Overview</h2>
 <p align="center">
   This integration allows you to integrate and control Tuya BLE (Bluetooth Low Energy) devices directly within Home Assistant, <br>
@@ -33,7 +42,7 @@
   Alternatively, you can install via <a href="https://hacs.xyz/">HACS</a>.
 </p>
 <p align="center">
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=ShonP40&repository=Tuya-BLE&category=integration">
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=zz1049&repository=Tuya-BLE&category=integration">
     <img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="HACS">
   </a>
 </p>
